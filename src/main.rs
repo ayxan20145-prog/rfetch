@@ -5,6 +5,10 @@ fn main() {
     let mut sys = System::new_all();
     sys.refresh_all();
 
+    let used_gb = sys.used_memory() as f64 / 1_073_741_824.0;
+    let total_gb = sys.total_memory() as f64 / 1_073_741_824.0;
+    // convert the memory in bytes to Giga bytes
+
     let info = os_info::get();
 
     let os_release = fs::read_to_string("/etc/os-release").unwrap();
@@ -35,6 +39,7 @@ fn main() {
     println!("Host: {}", System::host_name().unwrap_or_default());
     println!("CPU: {}", sys.cpus()[0].brand());
     println!("Cores: {}", sys.cpus().len());
+    println!("Memory: {:.1}GB / {:.1}GB", used_gb, total_gb);
     match env::var("SHELL") {
         Ok(shell) => println!("Shell: {}", shell),
         Err(_) => println!("SHELL not set"),
